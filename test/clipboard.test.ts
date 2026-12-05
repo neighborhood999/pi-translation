@@ -51,11 +51,11 @@ function fakeExec(results: ReadonlyArray<ExecResult>): FakeExec {
 }
 
 function success(stdout: string): ExecResult {
-  return { stdout, stderr: '', code: 0, killed: false };
+  return { stdout, stderr: '', code: 0, killed: false, truncated: false };
 }
 
 function failure(code = 1): ExecResult {
-  return { stdout: '', stderr: 'clipboard unavailable', code, killed: false };
+  return { stdout: '', stderr: 'clipboard unavailable', code, killed: false, truncated: false };
 }
 
 function callAt(calls: ReadonlyArray<ExecCall>, index: number): ExecCall {
@@ -191,7 +191,7 @@ test('falls back to X11 when Wayland execution is rejected', async () => {
 
 test('falls back to X11 when Wayland is killed', async () => {
   const fake = fakeExec([
-    { stdout: 'partial', stderr: '', code: 0, killed: true },
+    { stdout: 'partial', stderr: '', code: 0, killed: true, truncated: false },
     success('recovered'),
   ]);
 
